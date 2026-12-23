@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Default model for new sessions.
+  "model": "opencode/deepseek-v4.1-flash-free",
+
+  // The root `model` field does not retain a `#variant`, so set this model's
+  // default reasoning effort here. Explicit variants (e.g. #low or #max)
+  // still override it.
+  "providers": {
+    "opencode": {
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        }
+      }
+    }
+  }
+}
