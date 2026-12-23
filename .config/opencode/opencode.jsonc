@@ -4,6 +4,16 @@
   // Default model for new sessions.
   "model": "opencode/deepseek-v4.1-flash-free",
 
+  // Automatic context compaction: keep ~10k recent tokens beside the summary
+  // and keep 20k tokens of the context window free before compacting.
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 10000
+    },
+    "buffer": 20000
+  },
+
   // The root `model` field does not retain a `#variant`, so set this model's
   // default reasoning effort here. Explicit variants (e.g. #low or #max)
   // still override it.
@@ -15,6 +25,36 @@
             "reasoningEffort": "high"
           }
         }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "--bun",
+          "@playwright/mcp@0.0.80",
+          "--isolated",
+          "--browser",
+          "chrome"
+        ],
+        "disabled": true
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "--bun",
+          "chrome-devtools-mcp@latest",
+          "--isolated"
+        ],
+        "disabled": true
       }
     }
   }
