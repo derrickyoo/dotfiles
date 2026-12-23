@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "cli_default_open_behavior": "new_window",
   "preferred_line_length": 80,
   "show_wrap_guides": true,
   "wrap_guides": [80, 120],
@@ -41,7 +42,7 @@
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "terminal": {
     "font_weight": 400,
-    "dock": "bottom",
+    "dock": "right",
     "toolbar": {
       "breadcrumbs": false,
     },
@@ -81,6 +82,7 @@
     "show": false,
   },
   "title_bar": {
+    "show_branch_status_icon": true,
     "show_menus": false,
     "show_user_picture": true,
     "show_user_menu": true,
@@ -88,7 +90,6 @@
     "show_onboarding_banner": true,
     "show_project_items": true,
     "show_branch_name": true,
-    "show_branch_icon": true,
   },
   "debugger": {
     "dock": "right",
@@ -156,7 +157,7 @@
     },
     "button": true,
     "default_width": 320.0,
-    "dock": "right",
+    "dock": "left",
   },
   "base_keymap": "VSCode",
   "telemetry": {
